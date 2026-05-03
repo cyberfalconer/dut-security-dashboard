@@ -1,0 +1,24 @@
+name = "dut-security-dashboard"
+main = "src/index.js"
+type = "service"
+compatibility_date = "2024-04-17"
+
+[env.production]
+name = "dut-security-dashboard-prod"
+route = "api.dut-security.cyberfalconer.workers.dev/*"
+
+[env.staging]
+name = "dut-security-dashboard-staging"
+route = "staging.dut-security.cyberfalconer.workers.dev/*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dut-security"
+database_id = "your-d1-database-id-here"
+
+[triggers]
+crons = ["0 */6 * * *"]  # Run scans every 6 hours
+
+[build]
+command = "npm install"
+cwd = "."
